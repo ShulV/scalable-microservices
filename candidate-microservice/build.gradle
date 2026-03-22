@@ -27,6 +27,10 @@ repositories {
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-kafka'
+    //Без jackson: Failed to construct kafka producer com/fasterxml/jackson/databind/JavaType
+    implementation("com.fasterxml.jackson.core:jackson-databind")
+    
     compileOnly 'org.projectlombok:lombok'
     runtimeOnly 'org.postgresql:postgresql'
     annotationProcessor 'org.projectlombok:lombok'
