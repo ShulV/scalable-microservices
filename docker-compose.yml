@@ -50,6 +50,20 @@ services:
       - "8081:8081"
       - "5006:5006"  # DEBUG PORT
 
+  offer-service:
+    build:
+      context: ./offer-microservice
+    container_name: offer-service
+    depends_on:
+      kafka:
+        condition: service_started
+    environment:
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      JAVA_TOOL_OPTIONS: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5007
+    ports:
+      - "8082:8082"
+      - "5007:5007"  # DEBUG PORT
+
   kafka:
     image: apache/kafka:4.0.2
     container_name: kafka
