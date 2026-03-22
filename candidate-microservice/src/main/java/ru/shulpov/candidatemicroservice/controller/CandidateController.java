@@ -1,5 +1,6 @@
 package ru.shulpov.candidatemicroservice.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -16,7 +17,7 @@ public class CandidateController {
     }
 
     @PostMapping("/candidate")
-    public ResponseEntity<Void> createCandidate(@RequestBody CreateCandidateRequest request) {
+    public ResponseEntity<Void> createCandidate(@Valid @RequestBody CreateCandidateRequest request) {
         candidateService.createCandidate(request);
         return ResponseEntity.ok().build();
     }
