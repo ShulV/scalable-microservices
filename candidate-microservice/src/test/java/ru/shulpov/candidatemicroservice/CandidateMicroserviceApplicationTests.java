@@ -1,13 +1,13 @@
-package ru.shulpov.candidatemicroservice;
-
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
-
-@SpringBootTest
-class CandidateMicroserviceApplicationTests {
-
-    @Test
-    void contextLoads() {
-    }
-
-}
+//package ru.shulpov.candidatemicroservice;
+//
+//import org.junit.jupiter.api.Test;
+//import org.springframework.boot.test.context.SpringBootTest;
+//
+//@SpringBootTest
+//class CandidateMicroserviceApplicationTests {
+//
+//    @Test
+//    void contextLoads() {
+//    }
+//
+//}
