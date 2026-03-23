@@ -22,6 +22,6 @@ public class Idempotency {
     @Column(length = 50)
     private String id;
 
-    //todo очищать старые в воркере
+    //todo очищать старые в воркере (или использовать redis с ttl)
     private LocalDateTime processedAt;
 }
