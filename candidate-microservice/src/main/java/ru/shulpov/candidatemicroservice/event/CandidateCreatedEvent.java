@@ -6,4 +6,16 @@ public record CandidateCreatedEvent(
         String level,
         Byte experienceInYears,
         Long currentSalary
-) {}
+) {
+
+    @Override
+    public String toString() {
+        return "CandidateCreatedEvent{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", level='" + level + '\'' +
+                ", experienceInYears=" + experienceInYears +
+                ", currentSalary=" + currentSalary +
+                '}';
+    }
+}

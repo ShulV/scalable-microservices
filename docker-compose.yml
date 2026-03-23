@@ -17,6 +17,24 @@ services:
       retries: 10
       start_period: 30s
 
+  calculation-db:
+    image: postgres:17-alpine
+    container_name: calculation-db
+    environment:
+      POSTGRES_DB: calculation
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - calculation_postgres_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d calculation" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
   candidate-service:
     build:
       context: ./candidate-microservice
@@ -41,9 +59,14 @@ services:
       context: ./calculation-microservice
     container_name: calculation-service
     depends_on:
+      calculation-db:
+        condition: service_healthy
       kafka:
         condition: service_started
     environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://calculation-db:5432/calculation
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
       JAVA_TOOL_OPTIONS: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5006
     ports:
@@ -88,4 +111,5 @@ services:
 
 volumes:
   candidate_postgres_db_data:
+  calculation_postgres_db_data:
   kafka_data:
