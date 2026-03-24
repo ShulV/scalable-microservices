@@ -4,7 +4,7 @@ public record CandidateCreatedEvent(
         Long id,
         String name,
         String level,
-        Byte experienceInYears,
+        Short experienceInYears,
         Long currentSalary
 ) {
 

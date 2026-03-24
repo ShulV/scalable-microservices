@@ -15,7 +15,7 @@ public record CreateCandidateRequest(
 
         @NotNull(message = "Experience in years must not be null")
         @PositiveOrZero(message = "Experience in years must be zero or positive")
-        Byte experienceInYears,
+        Short experienceInYears,
 
         @NotNull(message = "Current salary must not be null")
         @PositiveOrZero(message = "Current salary must be zero or positive")

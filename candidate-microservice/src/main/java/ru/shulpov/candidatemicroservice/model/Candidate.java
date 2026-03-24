@@ -25,7 +25,7 @@ public class Candidate {
     private CandidateLevel level;
 
     @Column(name = "experience_in_years")
-    private Byte experienceInYears;
+    private Short experienceInYears;
 
     @Column(name = "current_salary")
     private Long currentSalary;
