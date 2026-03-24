@@ -35,6 +35,22 @@ services:
       retries: 10
       start_period: 30s
 
+  offer-db:
+    image: mongo:7
+    container_name: offer-db
+    environment:
+      MONGO_INITDB_DATABASE: offer
+    ports:
+      - "27017:27017"
+    volumes:
+      - offer_mongo_db_data:/data/db
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
   candidate-service:
     build:
       context: ./candidate-microservice
@@ -82,9 +98,12 @@ services:
       context: ./offer-microservice
     container_name: offer-service
     depends_on:
+      offer-db:
+        condition: service_healthy
       kafka:
         condition: service_started
     environment:
+      SPRING_DATA_MONGODB_URI: mongodb://offer-db:27017/offer
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
       JAVA_TOOL_OPTIONS: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5007
     ports:
@@ -131,5 +150,6 @@ services:
 volumes:
   candidate_postgres_db_data:
   calculation_postgres_db_data:
+  offer_mongo_db_data:
   kafka_data:
   redis_data:
