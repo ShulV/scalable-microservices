@@ -1,22 +1,27 @@
 package ru.shulpov.calculationmicroservice.service;
 
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
-import ru.shulpov.calculationmicroservice.model.Idempotency;
-import ru.shulpov.calculationmicroservice.repository.IdempotencyRepository;
+
+import java.time.Duration;
 
 @Service
+@RequiredArgsConstructor
 public class IdempotencyService {
-    private final IdempotencyRepository idempotencyRepository;
 
-    public IdempotencyService(IdempotencyRepository idempotencyRepository) {
-        this.idempotencyRepository = idempotencyRepository;
+    private static final Duration TTL = Duration.ofDays(7);
+    private static final String KEY_PREFIX = "idempotency:";
+
+    private final StringRedisTemplate stringRedisTemplate;
+
+    public boolean tryMarkProcessed(String id) {
+        String key = buildKey(id);
+        Boolean success = stringRedisTemplate.opsForValue().setIfAbsent(key, "processed", TTL);
+        return Boolean.TRUE.equals(success);
     }
 
-    public void save(Idempotency idempotency) {
-        idempotencyRepository.save(idempotency);
-    }
-
-    public boolean existsById(String id) {
-        return idempotencyRepository.existsById(id);
+    private String buildKey(String id) {
+        return KEY_PREFIX + id;
     }
 }

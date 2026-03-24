@@ -15,12 +15,8 @@ import ru.shulpov.calculationmicroservice.constants.KafkaTopics;
 import ru.shulpov.calculationmicroservice.event.CalculationFinishedEvent;
 import ru.shulpov.calculationmicroservice.event.CandidateCreatedEvent;
 import ru.shulpov.calculationmicroservice.event_publisher.CalculationEventPublisher;
-import ru.shulpov.calculationmicroservice.model.Idempotency;
 import ru.shulpov.calculationmicroservice.service.CalculationService;
 import ru.shulpov.calculationmicroservice.service.IdempotencyService;
-
-import java.time.LocalDateTime;
-import java.util.Map;
 
 @Slf4j
 @Service
@@ -44,14 +40,13 @@ public class CandidateEventConsumer {
                        @Header(value = KafkaHeaders.MESSAGE_ID, required = false) String messageId,
                        Acknowledgment ack) {
         String idempotencyId = messageId + ":" + message.id();
-        if (idempotencyService.existsById(idempotencyId)) {
+        if (!idempotencyService.tryMarkProcessed(idempotencyId)) {
             log.warn("Candidate create event has already been processed: [idempotency_id = '{}', message = '{}']",
                     idempotencyId, message);
             ack.acknowledge();
             return;
         }
 
-        idempotencyService.save(new Idempotency(idempotencyId, LocalDateTime.now()));
         long recommendedSalary = calculationService.calculateRecommendedSalary(
                 message.level(), message.experienceInYears(), message.currentSalary());
         CalculationFinishedEvent calculationFinishedEvent = new CalculationFinishedEvent(
