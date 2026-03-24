@@ -2,6 +2,11 @@ spring:
   application:
     name: calculation-microservice
 
+  liquibase:
+    enabled: true
+    default-schema: public
+    change-log: classpath:migration/main-changelog.xml
+
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/calculation}
     username: ${SPRING_DATASOURCE_USERNAME:postgres}
