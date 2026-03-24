@@ -1,0 +1,14 @@
+.gradle
+build/
+.idea/
+out/
+*.iml
+*.iws
+*.ipr
+*.log
+.gradle/
+.git/
+HELP.md
+TODO.md
+QUESTIONS.md
+gradlew.bat
