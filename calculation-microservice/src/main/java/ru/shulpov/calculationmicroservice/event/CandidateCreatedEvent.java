@@ -1,7 +1,7 @@
 package ru.shulpov.calculationmicroservice.event;
 
 public record CandidateCreatedEvent(
-        Long id,
+        Long candidateId,
         String name,
         String level,
         Short experienceInYears,

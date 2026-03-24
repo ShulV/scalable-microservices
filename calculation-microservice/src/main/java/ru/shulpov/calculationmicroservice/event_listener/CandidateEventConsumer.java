@@ -39,7 +39,7 @@ public class CandidateEventConsumer {
                        @Headers MessageHeaders headers,
                        @Header(value = KafkaHeaders.MESSAGE_ID, required = false) String messageId,
                        Acknowledgment ack) {
-        String idempotencyId = messageId + ":" + message.id();
+        String idempotencyId = messageId + ":" + message.candidateId();
         if (!idempotencyService.tryMarkProcessed(idempotencyId)) {
             log.warn("Candidate create event has already been processed: [idempotency_id = '{}', message = '{}']",
                     idempotencyId, message);
@@ -50,13 +50,13 @@ public class CandidateEventConsumer {
         long recommendedSalary = calculationService.calculateRecommendedSalary(
                 message.level(), message.experienceInYears(), message.currentSalary());
         CalculationFinishedEvent calculationFinishedEvent = new CalculationFinishedEvent(
-                message.id(),
+                message.candidateId(),
                 message.name(),
                 message.level(),
                 message.experienceInYears(),
                 message.currentSalary(),
                 recommendedSalary);
-//        calculationEventPublisher.publishCalculationFinished(calculationFinishedEvent);
+        calculationEventPublisher.publishCalculationFinished(calculationFinishedEvent);
         ack.acknowledge();
         log.info("Calculation finished: [recommended_salary = '{}']", recommendedSalary);
 

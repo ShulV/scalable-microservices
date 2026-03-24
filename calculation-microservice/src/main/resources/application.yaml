@@ -35,7 +35,6 @@ spring:
       properties:
         spring.json.trusted.packages: '*'
         spring.json.value.default.type: 'ru.shulpov.calculationmicroservice.event.CandidateCreatedEvent'
-#        isolation.level: read_committed
     listener:
       ack-mode: manual
     producer:
@@ -43,6 +42,7 @@ spring:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       properties:
+        spring.json.add.type.headers: false
         delivery.timeout.ms: 120000
         linger.ms: 50
         enable.idempotence: true

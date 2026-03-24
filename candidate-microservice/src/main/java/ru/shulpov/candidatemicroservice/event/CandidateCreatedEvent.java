@@ -1,7 +1,7 @@
 package ru.shulpov.candidatemicroservice.event;
 
 public record CandidateCreatedEvent(
-        Long id,
+        Long candidateId,
         String name,
         String level,
         Short experienceInYears,
@@ -11,7 +11,7 @@ public record CandidateCreatedEvent(
     @Override
     public String toString() {
         return "CandidateCreatedEvent{" +
-                "id=" + id +
+                "candidateId=" + candidateId +
                 ", name='" + name + '\'' +
                 ", level='" + level + '\'' +
                 ", experienceInYears=" + experienceInYears +

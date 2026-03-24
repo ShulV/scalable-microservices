@@ -1,6 +1,6 @@
 package ru.shulpov.calculationmicroservice.event;
 
-public record CalculationFinishedEvent(Long id,
+public record CalculationFinishedEvent(Long candidateId,
                                        String name,
                                        String level,
                                        Short experienceInYears,
@@ -9,7 +9,7 @@ public record CalculationFinishedEvent(Long id,
     @Override
     public String toString() {
         return "CalculationFinishedEvent{" +
-                "id=" + id +
+                "candidateId=" + candidateId +
                 ", name='" + name + '\'' +
                 ", level='" + level + '\'' +
                 ", experienceInYears=" + experienceInYears +
